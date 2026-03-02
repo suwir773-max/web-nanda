@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalender 2026</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.calendar{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.month{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:10px;
+    color:#4e73df;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    text-align:center;
+}
+
+th{
+    background:#4e73df;
+    color:white;
+    padding:5px;
+}
+
+td{
+    padding:5px;
+    height:30px;
+}
+
+td:hover{
+    background:#f8f9fc;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📅 Kalender Tahun 2026</h1>
+<div class="container" id="kalender"></div>
+
+<script>
+const tahun = 2026;
+const bulanNama = [
+"Januari","Februari","Maret","April","Mei","Juni",
+"Juli","Agustus","September","Oktober","November","Desember"
+];
+
+const hariNama = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+const container = document.getElementById("kalender");
+
+for(let b = 0; b < 12; b++){
+    let tanggal = new Date(tahun, b, 1);
+    let hariPertama = tanggal.getDay();
+    let jumlahHari = new Date(tahun, b+1, 0).getDate();
+
+    let div = document.createElement("div");
+    div.className = "calendar";
+
+    let html = "<div class='month'>" + bulanNama[b] + " " + tahun + "</div>";
+    html += "<table><tr>";
+
+    for(let h of hariNama){
+        html += "<th>" + h + "</th>";
+    }
+
+    html += "</tr><tr>";
+
+    for(let i = 0; i < hariPertama; i++){
+        html += "<td></td>";
+    }
+
+    for(let t = 1; t <= jumlahHari; t++){
+        if((hariPertama + t - 1) % 7 === 0){
+            html += "</tr><tr>";
+        }
+        html += "<td>" + t + "</td>";
+    }
+
+    html += "</tr></table>";
+    div.innerHTML = html;
+    container.appendChild(div);
+}
+</script>
+
+</body>
+</html>
